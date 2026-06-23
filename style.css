@@ -1,0 +1,297 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;1,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+/* ── Reset & Base ── */
+*, *::before, *::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+:root {
+  --bg:           #F8F9FA;
+  --card:         #FFFFFF;
+  --text-main:    #1E293B;
+  --text-muted:   #64748B;
+  --primary:      #0F766E; /* Deep Emerald */
+  --primary-light:#E6F4F1;
+  --accent:       #D97706; /* Warm Amber */
+  --success:      #16A34A;
+  --danger:       #DC2626;
+  --border:       #E2E8F0;
+  --radius-lg:    20px;
+  --radius-sm:    12px;
+  --shadow:       0 10px 30px -10px rgba(15, 118, 110, 0.08), 0 1px 3px rgba(0, 0, 0, 0.02);
+  --transition:   0.3s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+body {
+  background: var(--bg);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 40px 20px;
+  background-image: 
+    radial-gradient(circle at 100% 0%, #E6F4F1 0%, transparent 40%),
+    radial-gradient(circle at 0% 100%, #FEF3C7 0%, transparent 40%);
+}
+
+/* ── Container ── */
+.container {
+  width: 100%;
+  max-width: 580px; /* Slimmer, more elegant constraint */
+}
+
+/* ── Main Card ── */
+.todo-box {
+  background: var(--card);
+  border-radius: var(--radius-lg);
+  padding: 48px 40px;
+  border: 1px solid rgba(255, 255, 255, 0.8);
+  box-shadow: var(--shadow);
+  backdrop-filter: blur(8px);
+}
+
+/* ── Heading ── */
+.todo-box h1 {
+  font-family: 'Playfair Display', serif;
+  font-size: 2.25rem;
+  font-weight: 600;
+  color: var(--primary);
+  margin-bottom: 36px;
+  text-align: center;
+  letter-spacing: -0.01em;
+}
+
+.todo-box h1::after {
+  content: '.';
+  color: var(--accent);
+}
+
+/* ── Input Group Layout ── */
+.input-group {
+  display: flex;
+  flex-direction: column; /* Shifted from grid to a beautiful stacked flow */
+  gap: 18px;
+  margin-bottom: 40px;
+}
+
+.input-group > div:first-child {
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Inputs ── */
+input[type="text"],
+textarea,
+input[type="datetime-local"] {
+  width: 100%;
+  background: #F1F5F9;
+  border: 1px solid transparent;
+  border-radius: var(--radius-sm);
+  color: var(--text-main);
+  font-family: inherit;
+  font-size: 0.95rem;
+  padding: 14px 18px;
+  outline: none;
+  transition: var(--transition);
+}
+
+input[type="text"]::placeholder,
+textarea::placeholder {
+  color: #A0AEC0;
+}
+
+input[type="datetime-local"] {
+  color: var(--text-muted);
+}
+
+input[type="datetime-local"]::-webkit-calendar-picker-indicator {
+  filter: sepia(0.5) hue-rotate(140deg) saturate(1);
+  cursor: pointer;
+}
+
+input[type="text"]:focus,
+textarea:focus,
+input[type="datetime-local"]:focus {
+  background: var(--card);
+  border-color: var(--primary);
+  box-shadow: 0 0 0 4px rgba(15, 118, 110, 0.1);
+}
+
+textarea {
+  min-height: 80px;
+  line-height: 1.5;
+}
+
+/* ── Add Button ── */
+#addBtn {
+  width: 100%;
+  padding: 16px;
+  background: var(--primary);
+  color: #FFFFFF;
+  font-family: inherit;
+  font-size: 1rem;
+  font-weight: 600;
+  border: none;
+  border-radius: var(--radius-sm);
+  cursor: pointer;
+  transition: var(--transition);
+  box-shadow: 0 4px 12px rgba(15, 118, 110, 0.2);
+}
+
+#addBtn:hover {
+  background: #0D635D;
+  transform: translateY(-2px);
+  box-shadow: 0 6px 20px rgba(15, 118, 110, 0.3);
+}
+
+#addBtn:active {
+  transform: translateY(0);
+}
+
+/* ── Task List Panel ── */
+.task-list {
+  max-height: 480px;
+  overflow-y: auto;
+  padding-right: 4px;
+}
+
+/* Minimalistic scrollbar */
+.task-list::-webkit-scrollbar { width: 5px; }
+.task-list::-webkit-scrollbar-track { background: transparent; }
+.task-list::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 99px;
+}
+.task-list:hover::-webkit-scrollbar-thumb {
+  background: #CBD5E1;
+}
+
+#task-container {
+  display: flex;
+  flex-direction: column;
+}
+
+/* ── Empty State ── */
+.empty-state {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 12px;
+  padding: 40px 0;
+  text-align: center;
+}
+
+.empty-state img {
+  width: 64px;
+  opacity: 0.2;
+}
+
+.empty-state h3 {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--text-muted);
+}
+
+.empty-state p {
+  font-size: 0.88rem;
+  color: #94A3B8;
+}
+
+/* ── Task List UL ── */
+#task-list {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+
+/* ── Task Item ── */
+#task-list li {
+  background: var(--card);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 18px 20px;
+  transition: var(--transition);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+}
+
+#task-list li:hover {
+  border-color: #CBD5E1;
+  transform: translateY(-2px);
+  box-shadow: 0 12px 24px -10px rgba(0, 0, 0, 0.06);
+}
+
+/* Completed task style transformation */
+#task-list li.completed {
+  background: #F8FAFC;
+  border-color: var(--border);
+}
+
+#task-list li.completed .task-title {
+  text-decoration: line-through;
+  color: #94A3B8;
+}
+
+#task-list li.completed .task-desc {
+  color: #CBD5E1;
+}
+
+#task-list li.completed .task-date {
+  background: #E2E8F0;
+  color: #94A3B8;
+}
+
+/* ── Task Content ── */
+.task-title {
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: var(--text-main);
+  margin-bottom: 6px;
+  padding-right: 70px; /* Keeps title clear of action buttons */
+}
+
+.task-desc {
+  font-size: 0.88rem;
+  color: var(--text-muted);
+  line-height: 1.6;
+  margin-bottom: 14px;
+}
+
+/* ── Task Date Tag ── */
+.task-date {
+  align-self: flex-start;
+  font-size: 0.75rem;
+  font-weight: 500;
+  color: var(--primary);
+  background: var(--primary-light);
+  padding: 4px 12px;
+  border-radius: 99px;
+  letter-spacing: 0.02em;
+}
+
+/* ── Task Actions ── */
+.task-actions {
+  position: absolute;
+  top: 18px;
+  right: 18px;
+  display: flex;
+  gap: 6px;
+}
+
+.task-actions button {
+  background: #F1F5F9;
+  border: none;
+  cursor: pointer;
+  font-size: 0.85rem;
+  padding: 6px 10px;
+  border-radius: 8px;
+  font-weight: 500;
+  transition: var(--transition);
+}
